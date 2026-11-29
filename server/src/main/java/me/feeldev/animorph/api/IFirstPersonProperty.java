@@ -1,5 +1,8 @@
 package me.feeldev.animorph.api;
 
+import java.util.Collection;
+import java.util.Set;
+
 /**
  * Represents the first-person rendering configuration for a player's model.
  * <p>
@@ -15,6 +18,7 @@ package me.feeldev.animorph.api;
  * IFirstPersonProperty property = IFirstPersonProperty.builder()
  *     .showModel(true)
  *     .modelOffset(0, 1.5, 0)
+ *     .modelHideBones(Set.of("hat", "backpack"))
  *     .customArmsShow(true)
  *     .customArmsBothHands(true)
  *     .customArmsRenderItems(true)
@@ -70,6 +74,26 @@ public interface IFirstPersonProperty {
         void setOffsetY(double y);
 
         void setOffsetZ(double z);
+
+        /**
+         * Bones of the model that are not drawn (with their children) while the player sees their
+         * own model in first person — the yml's {@code properties.first_person.model.hide_bones}.
+         * {@code head} is always hidden, listed or not.
+         *
+         * @return the bone names, or {@code null} to keep the list the model already has
+         */
+        default Set<String> hideBones() {
+            throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
+        }
+
+        /**
+         * Replaces the bones hidden in first person (see {@link #hideBones()}).
+         *
+         * @param hideBones the bone names, or {@code null} to keep the list the model already has
+         */
+        default void setHideBones(Set<String> hideBones) {
+            throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
+        }
     }
 
     /**
@@ -100,6 +124,15 @@ public interface IFirstPersonProperty {
         }
 
         public Builder modelOffset(double x, double y, double z) {
+            throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
+        }
+
+        /**
+         * Bones of the model hidden (with their children) in first person, like the yml's
+         * {@code properties.first_person.model.hide_bones}. {@code head} is always hidden.
+         * Not calling this (or passing {@code null}) keeps the list the model already has.
+         */
+        public Builder modelHideBones(Collection<String> boneNames) {
             throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
         }
 
@@ -168,6 +201,11 @@ public interface IFirstPersonProperty {
     class DefaultModelOptions implements IModelOptions {
 
         public DefaultModelOptions(double offsetX, double offsetY, double offsetZ) {
+            this(offsetX, offsetY, offsetZ, null);
+            throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
+        }
+
+        public DefaultModelOptions(double offsetX, double offsetY, double offsetZ, Set<String> hideBones) {
             throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
         }
 
@@ -198,6 +236,16 @@ public interface IFirstPersonProperty {
 
         @Override
         public void setOffsetZ(double z) {
+            throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
+        }
+
+        @Override
+        public Set<String> hideBones() {
+            throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
+        }
+
+        @Override
+        public void setHideBones(Set<String> hideBones) {
             throw new UnsupportedOperationException("Animorph API: provided by the Animorph mod at runtime");
         }
     }
